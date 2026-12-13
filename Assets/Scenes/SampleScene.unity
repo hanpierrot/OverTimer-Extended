@@ -4323,6 +4323,65 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1927798666}
   m_CullTransparentMesh: 1
+--- !u!1 &1934079671
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1934079673}
+  - component: {fileID: 1934079672}
+  m_Layer: 0
+  m_Name: DuskMotes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1934079672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1934079671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50ec5c287965eb448829f72546e451f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverTimer::DustMotes
+  motePrefab: {fileID: 5615267624924230686, guid: 39d8a381e32a8bb41a128f6afb202489, type: 3}
+  areaMin: {x: -25, y: -6}
+  areaMax: {x: 25, y: 14}
+  poolSize: 48
+  spawnInterval: 0.3
+  lifeRange: {x: 8, y: 14}
+  fadeSeconds: 2
+  sizeRange: {x: 0.18, y: 0.4}
+  color: {r: 0.85, g: 0.92, b: 1, a: 0.45}
+  drift: {x: 0.12, y: 0.08}
+  sway: 0.35
+  frontShare: 0.15
+  backOrder: 1
+  frontOrder: 9
+  seed: 1
+--- !u!4 &1934079673
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1934079671}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.36, y: -0.89, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1943567697
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9451,6 +9510,7 @@ SceneRoots:
   - {fileID: 518587556}
   - {fileID: 799374795}
   - {fileID: 1283844560}
-  - {fileID: 1647024598}
   - {fileID: 7500000000000000002}
   - {fileID: 7600000000000000011}
+  - {fileID: 1934079673}
+  - {fileID: 1647024598}

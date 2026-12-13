@@ -41,7 +41,7 @@ public class DeskLaptopOpener : DeskObject, IPawnable, IRestorable
             return;
         }
         
-        laptopPanel.SetActive(true);
+        ClickBounce.Then(this, () => laptopPanel.SetActive(true));
     }
     
     public void OnPawned()

@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 5209284957802099301}
   - component: {fileID: 1170754121049995540}
   - component: {fileID: 7800000000000000010}
+  - component: {fileID: -6871127222275085381}
   m_Layer: 3
   m_Name: CardItem
   m_TagString: Untagged
@@ -198,3 +199,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DropShadow
   style: 0
+  alpha: 0.35
+  liftedAlpha: 0.22
+  useOpaqueBounds: 0
+  wallDepth: 0.04
+--- !u!114 &-6871127222275085381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7315554476159145002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1df203fc20d24e4d9b0b33d5a634e7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverTimer::ClickBounce
+  squash: 0.08
+  liftedScale: 1.06
+  squashSeconds: 0.07
+  settleSeconds: 0.22

@@ -11,6 +11,7 @@ public class Pawn : MonoBehaviour
 
     private PointerReceiver receiver;
     private Vector3 _initialPosition;
+    private PawnVfx _vfx;
     
     private void Awake()
     {
@@ -18,6 +19,7 @@ public class Pawn : MonoBehaviour
         GetComponent<Collider2D>().isTrigger = true;
         GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
         _initialPosition = transform.position;
+        _vfx = GetComponent<PawnVfx>();
     }
 
     private void OnEnable()
@@ -32,7 +34,7 @@ public class Pawn : MonoBehaviour
         receiver.DragStart -= HandleDragStart;
         receiver.DragUpdate -= HandleDragUpdate;
         receiver.DragEnd -= HandleDragEnd;
-        StopDragSound();                       // a disabled Printer must not leave its loop running
+        StopDragSound();
     }
 
     private void HandleDragStart(Vector2 worldPos)
@@ -48,7 +50,7 @@ public class Pawn : MonoBehaviour
     {
         if (audioSource == null) return;
         audioSource.Stop();
-        audioSource.loop = false;              // the shared "Audio" source must not stay looping for other users
+        audioSource.loop = false;
     }
 
     private void HandleDragUpdate(Vector2 worldPos)
@@ -74,8 +76,6 @@ public class Pawn : MonoBehaviour
                 return;
             }
             
-            // A catalog item (it has a ShopItemBinding): the catalog decides. A starting item that isn't pawnable, or an item
-            // the player does not own, pays nothing. Objects without a binding (cards, junk) keep their own PawnValue.
             var binding = other.GetComponentInParent<ShopItemBinding>(true);
             if (binding != null && ShopService.Instance != null)
             {
@@ -88,14 +88,14 @@ public class Pawn : MonoBehaviour
                     return;
                 }
                 MoneyService.Instance.Add(value, "pawn");
-                if (pawnable is IRestorable) shop.RecordPawn(binding.ItemId, basis);     // before OnPawned(): the buyback clock starts now
+                if (pawnable is IRestorable) shop.RecordPawn(binding.ItemId, basis);
+                if (_vfx != null) _vfx.Play(other.gameObject, value);
                 pawnable.OnPawned();
                 AudioService.Play(SfxId.PawnSell);
                 ShowFirstPawnHint();
                 return;
             }
 
-            // A debuff that is still running pays nothing and costs a fee. No money, no pawn: the card moves out of the way.
             if (other.TryGetComponent(out CardItem card) && card.IsDebuffActive)
             {
                 int fee = GameManager.Instance.GameConfig.debuffDismissFee;
@@ -108,6 +108,7 @@ public class Pawn : MonoBehaviour
             }
 
             MoneyService.Instance.Add(pawnable.PawnValue, "pawn");
+            if (_vfx != null) _vfx.Play(other.gameObject, pawnable.PawnValue);
             pawnable.OnPawned();
             AudioService.Play(SfxId.PawnSell);
             ShowFirstPawnHint();

@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 4724600464573054622}
   - component: {fileID: 1323247722693570856}
   - component: {fileID: 7800000000000000000}
+  - component: {fileID: -5043728396339492186}
   m_Layer: 3
   m_Name: Laptop
   m_TagString: Untagged
@@ -186,6 +187,39 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemBinding
   itemId: laptop
+--- !u!114 &7800000000000000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2967239644153551014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abab7ab2783e4d08afaa59755b90f607, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropShadow
+  style: 1
+  alpha: 0.35
+  liftedAlpha: 0.22
+  useOpaqueBounds: 0
+  wallDepth: 0.04
+--- !u!114 &-5043728396339492186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2967239644153551014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1df203fc20d24e4d9b0b33d5a634e7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverTimer::ClickBounce
+  squash: 0.08
+  liftedScale: 1.06
+  squashSeconds: 0.07
+  settleSeconds: 0.22
 --- !u!1 &7700000000000000001
 GameObject:
   m_ObjectHideFlags: 0
@@ -278,19 +312,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &7800000000000000000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2967239644153551014}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: abab7ab2783e4d08afaa59755b90f607, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DropShadow
-  style: 1
 --- !u!114 &7800000000000000100
 MonoBehaviour:
   m_ObjectHideFlags: 0
