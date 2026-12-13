@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 2382476516094300579}
   - component: {fileID: 4485780861693459156}
   - component: {fileID: 7800000000000000005}
+  - component: {fileID: -3900027822570117800}
   m_Layer: 3
   m_Name: EggTimer
   m_TagString: Untagged
@@ -175,7 +176,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1f714d75ca9593240a63aa455fcc728a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemBinding
   itemId: egg_timer
 --- !u!114 &4485780861693459156
@@ -188,11 +189,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2a18e81f99360fc419bf697033f549e0, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ViewGate
-  allowedViews:
-  - 0
-  - 1
+  allowedViews: 0000000001000000
 --- !u!114 &7800000000000000005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207,3 +206,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DropShadow
   style: 2
   alpha: 0.28
+  liftedAlpha: 0.22
+  useOpaqueBounds: 0
+  wallDepth: 0.04
+--- !u!114 &-3900027822570117800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9030890606130479279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1df203fc20d24e4d9b0b33d5a634e7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverTimer::ClickBounce
+  squash: 0.08
+  liftedScale: 1.06
+  squashSeconds: 0.07
+  settleSeconds: 0.22

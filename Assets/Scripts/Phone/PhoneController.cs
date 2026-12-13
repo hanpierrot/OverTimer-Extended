@@ -402,7 +402,10 @@ public class PhoneController : DeskObject
 
     protected override void OnClicked(Vector2 worldPos)
     {
-        if (DeviceLayer.Instance != null) DeviceLayer.Instance.OpenPhone();
+        ClickBounce.Then(this, () =>
+        {
+            if (DeviceLayer.Instance != null) DeviceLayer.Instance.OpenPhone();
+        });
     }
 
     // ---- Audio / teardown ----

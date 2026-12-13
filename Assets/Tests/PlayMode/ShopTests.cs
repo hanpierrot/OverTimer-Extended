@@ -371,7 +371,7 @@ public class ShopTests : GameSceneTest
         Assert.IsTrue(opener.gameObject.activeSelf, "Laptop hiện lại trên bàn");
 
         TestHooks.Call(opener, "OnClicked", Vector2.zero);
-        yield return null;
+        yield return new WaitForSecondsRealtime(0.3f);
 
         Assert.IsTrue(Laptop.gameObject.activeInHierarchy, "Mở được Laptop: vẫn có điện");
         Assert.IsFalse(Laptop.Disabled, "Không phải làm lại Wire Task");

@@ -20,6 +20,6 @@ public class DeskObjectFocus : MonoBehaviour
 
     private void HandleClick(Vector2 worldPos)
     {
-        if (panel != null) panel.SetActive(true);
+        if (panel != null) ClickBounce.Then(this, () => panel.SetActive(true));
     }
 }

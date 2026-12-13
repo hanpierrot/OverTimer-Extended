@@ -182,7 +182,7 @@ public class DoorController : MonoBehaviour
         ParcelView view = _pool.Find(v => v.Data == parcel);
         if (view != null)
         {
-            Poof(view.transform.position);
+            Poof(view.transform.position, true);
             view.transform.DOKill();
             view.Unbind();          
         }
@@ -288,12 +288,12 @@ public class DoorController : MonoBehaviour
         }).SetTarget(this);
     }
 
-    private void Poof(Vector3 position)
+    private void Poof(Vector3 position, bool scraps = false)
     {
         if (poofPrefab == null) return;
         var puff = _poofs.Find(p => !p.gameObject.activeSelf);
         if (puff == null) puff = _poofs[0]; 
-        puff.Play(position);
+        puff.Play(position, scraps);
     }
 
     private void StartLetters(GameConfig config)

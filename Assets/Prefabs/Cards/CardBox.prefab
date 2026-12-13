@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7728571898344087166}
   - component: {fileID: 2862411274051262212}
   - component: {fileID: 7800000000000000008}
+  - component: {fileID: 763862250563261152}
   m_Layer: 3
   m_Name: CardBox
   m_TagString: Untagged
@@ -168,7 +169,6 @@ MonoBehaviour:
   packSize: 3
   revealPanel: {fileID: 0}
   cardResourcesPath: CardSO
-  pawnValue: 20
 --- !u!114 &7800000000000000008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -182,3 +182,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DropShadow
   style: 1
+  alpha: 0.35
+  liftedAlpha: 0.22
+  useOpaqueBounds: 0
+  wallDepth: 0.04
+--- !u!114 &763862250563261152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 850593755755435569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1df203fc20d24e4d9b0b33d5a634e7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverTimer::ClickBounce
+  squash: 0.08
+  liftedScale: 1.06
+  squashSeconds: 0.07
+  settleSeconds: 0.22

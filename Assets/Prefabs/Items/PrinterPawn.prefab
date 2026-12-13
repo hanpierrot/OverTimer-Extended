@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7777550474047780599}
   - component: {fileID: 3583648069610140653}
   - component: {fileID: 4402328299800723801}
+  - component: {fileID: -6301730403395378826}
   m_Layer: 0
   m_Name: PrinterPawn
   m_TagString: Untagged
@@ -197,3 +198,26 @@ MonoBehaviour:
     m_Bits: 8
   audioSource: {fileID: 0}
   pawnSound: {fileID: 8300000, guid: b3736e663148a7b47a1676c9ed39e977, type: 3}
+--- !u!114 &-6301730403395378826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8711145879367376639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c1dea11b48d9ee40a6d06de9fad383b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverTimer::PawnVfx
+  suckSeconds: 0.35
+  spin: 200
+  minCoins: 4
+  maxCoins: 10
+  dollarsPerCoin: 10
+  coinPoolSize: 24
+  coinSize: 0.3
+  coinSeconds: 0.6
+  coinSpeed: 5
+  gravity: 18
+  coinColor: {r: 1, g: 0.82, b: 0.3, a: 1}

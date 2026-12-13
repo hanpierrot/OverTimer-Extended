@@ -4,7 +4,7 @@
 **Team:** Ari · Han (+ Extended team)
 **Engine:** Unity (2D, URP) · mouse only · single scene
 **Platform:** WebGL, published on itch.io (custom template `Custom1080`). Windows `.exe` and mobile builds are possible targets; nothing in the design depends on them.
-**Version:** 2.5 (2026-11-08) — v2.5 adds the room look: cool night post-processing, soft glow on the lit items, contact shadows, a screen look for the laptop and phone backgrounds and a camera knock when a parcel opens (§5.18); the Laptop sprite now shows whether it is usable (§5.5). v2.4 adds the empty boxes left by unboxed parcels (§4.1, §5.7, §5.11, §5.16). v2.3 (2026-10-28) aligns §5.9 and §5.4 with the build (call weights 25/25/40/10, a call due while the Phone is off is a missed call and is not queued, the banner view is gone, the Phone is docked on the Laptop, the Phone stays off after Cable Eater) and fixes the first-bill hint (§5.16). v2.2 (2026-10-22) — v2.1 added Highlight Hover (§4.2) and Reward Popup (§5.17). v2.2 syncs the spec with what was built: the four mechanic endings and their cuts (§5.14 D), the ticket reward formula and symbol sets (§5.3), the licensed-card pool and the debuff dismiss fee (§5.4), pay-before-reveal in Blackjack (§5.5), keyed cost modifiers, hints instead of tutorial panels (§5.16), the Reward Popup config (§5.17) and the debug-only cheat menu (§7).
+**Version:** 2.6 (2026-12-13) — v2.6 adds dust motes, click feedback, item bounce, sell and parcel effects, and a short delay before the Laptop, Phone and card collection open (§5.18). v2.5 (2026-11-08) adds the room look: cool night post-processing, soft glow on the lit items, contact shadows, a screen look for the laptop and phone backgrounds and a camera knock when a parcel opens (§5.18); the Laptop sprite now shows whether it is usable (§5.5). v2.4 adds the empty boxes left by unboxed parcels (§4.1, §5.7, §5.11, §5.16). v2.3 (2026-10-28) aligns §5.9 and §5.4 with the build (call weights 25/25/40/10, a call due while the Phone is off is a missed call and is not queued, the banner view is gone, the Phone is docked on the Laptop, the Phone stays off after Cable Eater) and fixes the first-bill hint (§5.16). v2.2 (2026-10-22) — v2.1 added Highlight Hover (§4.2) and Reward Popup (§5.17). v2.2 syncs the spec with what was built: the four mechanic endings and their cuts (§5.14 D), the ticket reward formula and symbol sets (§5.3), the licensed-card pool and the debuff dismiss fee (§5.4), pay-before-reveal in Blackjack (§5.5), keyed cost modifiers, hints instead of tutorial panels (§5.16), the Reward Popup config (§5.17) and the debug-only cheat menu (§7).
 
 ---
 
@@ -862,9 +862,9 @@ When the player is **paid**, a small floating text appears **at the mouse pointe
 
 ---
 
-### 5.18 Room look (post-processing, glow, shadows)
+### 5.18 Room look and game feel
 
-Visual only: nothing here touches the clock, money, input or any config value.
+Visual only: nothing here touches the clock, money or any config value. The one input effect is the short delay before a panel opens (Item bounce).
 
 - **Cool night grade.** A global Volume (`WarmNight`, the asset keeps its first name) tints the whole room a soft blue (colour filter `#D8E6FF`), lowers exposure slightly (-0.1) and darkens the corners lightly (vignette 0.18, smoothness 0.55, dark navy `#0E1424`). The vignette multiplies the picture, so its intensity is felt much more than the number suggests: keep it low. Saturation is left alone. Cool tones turn the pink door lilac and the wooden desk greyer, and the blue Laptop glow stands out less against the walls. It affects the world sprites only: the UI Canvas is Screen Space Overlay and is not post-processed.
 - **Glow on lit items.** A soft light sits behind the items that give off light. The Laptop glows blue only once the wire puzzle is solved (its sprite also switches from dark to lit, driven by `LaptopController.Disabled`); the Power Bank glows with its charge; the Phone glows pink while it rings.
@@ -872,6 +872,11 @@ Visual only: nothing here touches the clock, money, input or any config value.
 - The hover outline (§4.2) ignores glows and shadows.
 - **Screen look.** The background image of the Laptop panel, of the Mining, Blackjack and Billiards windows and of the Phone's four windows (Call, Shop, Inbox, Taxes) uses the `Overtime_UI_CRT` material: faint scanlines, a slow brightness band and a tiny flicker. Icons, buttons and text are separate images and are unchanged.
 - **Camera knock.** Opening a parcel gives the camera a short knock (`cameraShakeStrength` 0.12 world units, `cameraShakeSeconds` 0.2 s). It is ignored while the camera moves between views and never blocks input.
+- **Dust motes.** Faint pale-blue motes drift through the room and fade in and out, most behind the items and a few in front. They are pooled and freeze with the game.
+- **Click feedback.** A click on a desk object shows a small pixel ring that spreads and a few soft sparks, the same size on screen in every view.
+- **Item bounce.** A clicked item squashes and springs back; a dragged item grows slightly and squashes when put down. The Laptop, Phone and card collection open their panel 0.18 s after the click so the bounce is seen; desk input is blocked for that moment.
+- **Selling.** A copy of the sold item swirls into the Printer and coins burst out. The sale itself is immediate and unchanged.
+- **Parcel and poof.** Opening a parcel throws smoke and cardboard scraps; a removed letter or a delivered item shows the smoke only.
 
 ## 6. Interfaces & ownership
 

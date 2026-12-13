@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 30
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2690762237844606900, guid: ca5dd439d33581d429d9a0d45cd6da57, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 81386f6ac1314fa8bf496b28d5772503, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.9}
   m_FlipX: 0
   m_FlipY: 0
@@ -105,7 +105,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PoofEffect
   sprite: {fileID: 6381846345318584121}
-  particles: {fileID: 0}
   seconds: 0.55
-  startScale: 0.5
-  endScale: 2.6
+  puffCount: 7
+  puffSize: 1.4
+  puffSpread: 1.1
+  puffRise: 0.4
+  puffColor: {r: 0.86, g: 0.88, b: 0.93, a: 0.75}
+  scrapCount: 9
+  scrapSize: 0.35
+  scrapSpeed: 8
+  scrapGravity: 24
+  scrapColor: {r: 0.72, g: 0.52, b: 0.32, a: 1}
